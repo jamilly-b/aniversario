@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convite pool party</title>
+<meta name="claude:search" content="Convite de aniversário interativo para celular, em estilo Frutiger Aero de verão. Um personagem inspirado nos ícones de mensageiro conversa com o convidado, que estoura bolhas, joga um caça-níquel de hibiscos e drinks, ganha o convite da pool party, lê as regras em janelas de erro e entra no grupo. Céu azul, piscina, golfinhos e flores em 3D.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&family=Zen+Dots&display=swap">
+<style>
+:root{color-scheme:light;--ink:#07306b;--soft:#2c5a94;--pink:#ff3f97;--orange:#ff8a1f;--yellow:#ffd83a;--blue:#1684f5}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#4bb4ff}
+body{font:16px/1.4 "Istok Web","Segoe UI",Frutiger,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(#1c74ea,#6cc9ff 55%,#d8f5ff)}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}
+[hidden]{display:none!important}
+#gl,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:30}
+#stage{position:fixed;inset:0}#stage,#jack{user-select:none;-webkit-user-select:none}
+#scroll{position:absolute;inset:0;overflow:hidden auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:none}
+#scroll::-webkit-scrollbar{display:none}
+section{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,18px);width:100%;max-width:460px;margin:auto;padding:clamp(12px,2.6vh,26px) 18px clamp(16px,3.4vh,34px);position:relative}
+section:nth-of-type(2){padding-top:44px}section:nth-of-type(3),section:nth-of-type(4),section:nth-of-type(6){padding-top:68px}
+.spot{flex:1 1 0;width:100%;min-height:70px;display:block}
+.shake{animation:shake .5s linear}
+@keyframes shake{0%,100%{transform:none}10%,50%,90%{transform:translate(-9px,4px)}30%,70%{transform:translate(9px,-5px)}20%,60%{transform:translate(6px,6px)}40%,80%{transform:translate(-6px,-4px)}}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+
+/* título gel */
+h1,h2{font-family:"Zen Dots","Istok Web",sans-serif;font-weight:400;margin:0;line-height:1.05;text-align:center;letter-spacing:-.03em;text-wrap:balance}
+.gel-t{background:linear-gradient(#fff 8%,#ffe5f2 40%,#ff7cba 52%,#ffb3d6 78%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #d11c74) drop-shadow(0 -1px 0 #d11c74) drop-shadow(1px 0 0 #d11c74) drop-shadow(-1px 0 0 #d11c74) drop-shadow(0 4px 0 #a80f58) drop-shadow(0 6px 14px #5a0a4aaa)}
+
+/* botões gel */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 30px;border-radius:99px;font-weight:700;font-size:18px;text-decoration:none;text-align:center;color:#fff;text-shadow:0 1px 3px #0006;background:radial-gradient(90% 70% at 50% 108%,var(--g2),transparent 70%),linear-gradient(var(--g1),var(--g0));box-shadow:0 0 0 3px #ffffffb8,0 8px 20px #04286a59,inset 0 -3px 8px #ffffff70,inset 0 0 0 1px #0002;--g0:#0560d8;--g1:#1c8cff;--g2:#6bf1ff;transition:transform .12s;animation:in .45s backwards;flex:none}
+.btn::before{content:"";position:absolute;inset:3px 9px 50%;border-radius:99px 99px 40px 40px;background:linear-gradient(#fffd,#fff3)}
+.btn>*{position:relative}.btn:active{transform:scale(.95)}
+.btn.pink{--g0:#d3105f;--g1:#f93590;--g2:#ffb36b}.btn.orange{--g0:#cf4a00;--g1:#ff7a14;--g2:#ffe34f}.btn.green{--g0:#067a35;--g1:#12a94e;--g2:#a4ff7a}
+.btn:disabled{filter:saturate(.35) brightness(1.08);cursor:default}
+.link{font-weight:700;color:#fff;text-shadow:0 1px 4px #03235c,0 0 10px #03235c99;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 14px}
+
+/* balão */
+.fala{position:relative;background:linear-gradient(#fff,#e6f6ff);border-radius:24px;padding:14px 20px;font-size:clamp(17px,2.5vh,20px);line-height:1.3;box-shadow:0 0 0 2px #7cc8ff,0 10px 26px #05317a4d,inset 0 -8px 14px #b9e5ff88;text-align:center;max-width:340px;animation:in .45s backwards;text-wrap:balance}
+.fala::after{content:"";position:absolute;left:50%;bottom:-13px;width:24px;height:24px;margin-left:-12px;background:#e0f4ff;transform:rotate(45deg) skew(8deg,8deg);box-shadow:2px 2px 0 #7cc8ff;border-radius:4px}
+.fala small{display:block;font-size:14px;color:var(--soft);font-weight:700;text-align:left}
+
+/* player */
+.player{display:flex;align-items:center;gap:12px;width:100%;padding:8px 18px 8px 8px;border-radius:99px;background:linear-gradient(#ffffffe8,#bfe6ffcc 48%,#8fd0ffcc 52%,#e2f6ffdd);box-shadow:0 0 0 2px #fff,0 8px 24px #04307a55,inset 0 0 14px #fff;flex:none}
+.cd{width:62px;height:62px;border-radius:50%;flex:none;background:radial-gradient(circle,#dff4ff 0 9%,#8fb7d6 10% 11%,#ffffffb0 12% 21%,#7fa9cc 22% 23%,transparent 24%),conic-gradient(#ff9ccb,#ffe98a,#9affd6,#8bd3ff,#d6a8ff,#ff9ccb,#fff,#ffcf7d,#a9f5ff,#ff9ccb);box-shadow:0 2px 8px #0535,inset 0 0 0 1.5px #fff;animation:spin 3s linear infinite paused}
+.on .cd{animation-play-state:running}
+.faixa{flex:1;line-height:1.2}.faixa b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.faixa span{font-size:14px;color:var(--soft)}.faixa>span{display:block;line-height:1.15;text-wrap:balance}
+.eq{display:inline-flex;gap:2px;height:12px;align-items:end;margin-right:6px}.eq i{width:3px;height:3px;background:var(--pink);border-radius:2px}.on .eq i{animation:eq .5s infinite alternate}.on .eq i:nth-child(2){animation-delay:-.3s}.on .eq i:nth-child(3){animation-delay:-.15s}@keyframes eq{to{height:12px}}
+.play{width:54px;height:54px;border-radius:50%;flex:none;position:relative;background:radial-gradient(80% 60% at 50% 100%,#c8ff6a,transparent),linear-gradient(#5fd02a,#138a1c);box-shadow:0 0 0 3px #fff,0 0 0 4px #5aa8dd,0 4px 10px #0536}
+.play::before{content:"";position:absolute;inset:3px 8px 52%;border-radius:50%/70% 70% 40% 40%;background:linear-gradient(#fffd,#fff3)}
+.play svg{position:relative;width:24px;fill:#fff;display:block;margin:auto;filter:drop-shadow(0 1px 2px #0647)}
+.play .p2,.on .play .p1{display:none}.on .play .p2{display:block}
+#mini{position:fixed;z-index:20;right:12px;top:12px;width:46px;height:46px;border-radius:50%;transition:.4s}#mini .cd{width:46px;height:46px}#mini.off{opacity:0;transform:scale(.4);pointer-events:none}
+#mini:not(.on)::after{content:"";position:absolute;left:4px;right:4px;top:21px;height:4px;border-radius:4px;background:var(--pink);transform:rotate(-45deg);box-shadow:0 0 0 1.5px #fff}
+
+/* janelas aero */
+.win{width:100%;border-radius:16px;padding:0 7px 7px;background:linear-gradient(115deg,#ffffffb0,#8fd3ff99 30%,#ffffff88 44%,#6fbfff99 60%,#bfe8ffaa);box-shadow:0 0 0 1px #0d59a688,inset 0 0 0 1.5px #ffffffd9,0 16px 40px #03245c73;animation:in .4s backwards;flex:none}
+.bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 4px 0 7px;font-weight:700;font-size:15px;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 4px #fff}
+.bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar i{width:22px;height:17px;border-radius:4px;background:linear-gradient(#fff,#a9d8f7 50%,#7cbfeb 51%,#c8ecff);box-shadow:0 0 0 1px #3f86bb}.bar i:last-child{width:34px;background:linear-gradient(#ffb0a0,#e8402a 50%,#c8200c 51%,#ff8a5a);box-shadow:0 0 0 1px #8d1d10}
+.pane{background:linear-gradient(#fff,#eef8ff);border-radius:9px;box-shadow:0 0 0 1px #3f86bb99;padding:12px}
+#log{height:clamp(170px,35vh,310px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+#log p{margin:0;padding:8px 14px;border-radius:18px;max-width:86%;animation:in .3s;flex:none;font-size:17px}
+#log .ela{align-self:flex-start;background:linear-gradient(#e0f4ff,#b5e3ff);border-bottom-left-radius:4px}
+#log .eu{align-self:flex-end;background:linear-gradient(#ffe3f0,#ffb7d6);color:#6b0c3b;border-bottom-right-radius:4px}
+.dots{display:inline-flex;gap:5px;padding:7px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:bob .7s infinite}.dots i:nth-child(2){animation-delay:.12s}.dots i:nth-child(3){animation-delay:.24s}
+.resp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:54px;padding-top:9px}.resp .btn{min-height:46px;font-size:16px;padding:9px 18px;flex:1 1 auto;box-shadow:0 0 0 2px #fff,0 4px 10px #04286a40}
+
+/* bolhas com pistas */
+.bolhas{position:relative;width:100%;flex:1.6 1 0;min-height:230px}
+.bolha{position:absolute;width:min(40vw,21vh,176px);aspect-ratio:1;border-radius:50%;animation:bob 3.4s ease-in-out infinite;display:grid;place-items:center;background-size:100% 100%}
+.bolha img{width:62%;pointer-events:none}
+.bolha:nth-child(1){left:0;top:0}.bolha:nth-child(2){right:0;top:16%;animation-delay:-1.2s}.bolha:nth-child(3){left:18%;bottom:0;animation-delay:-2.1s}
+.bolha.pop{animation:none;background:none!important;pointer-events:none}.bolha.pop img{display:none}
+.bolha span{display:none;font:400 clamp(17px,5vw,23px)/1.1 "Zen Dots",sans-serif;color:#fff;text-shadow:0 2px 0 #c21668,0 3px 12px #04286a;animation:in .35s}.bolha.pop span{display:block}
+
+/* caça-níquel */
+.slot{width:100%;max-width:380px;border-radius:46px 46px 34px 34px;padding:14px 16px 18px;background:radial-gradient(70% 34% at 50% 102%,#ffe04d,transparent),linear-gradient(#ff9ccc,#ff3f97 26%,#e81f7d 52%,#ff7a2a);box-shadow:0 0 0 3px #fff,0 0 0 6px #ff9b3d,0 22px 44px #03245c8c,inset 0 3px 12px #fff,inset 0 -10px 24px #ffffff55;position:relative;flex:none;transition:.5s}
+.slot::before{content:"";position:absolute;inset:5px 18px auto;height:46px;border-radius:40px 40px 60% 60%/40px 40px 26px 26px;background:linear-gradient(#fffc,#fff1)}
+.slot h2{font-size:clamp(23px,7vw,30px);color:#fff;text-shadow:0 2px 0 #b10f59,0 4px 10px #8b0b4688;position:relative;padding:4px 0 10px}
+.led{background:#06245a;color:#8ef6ff;border-radius:12px;padding:7px 10px;display:flex;justify-content:space-around;font-weight:700;font-size:15px;box-shadow:inset 0 2px 8px #000a,0 0 0 2px #ffffffb0;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.led b{color:var(--yellow);display:inline-block;min-width:2.3em}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:9px;border-radius:22px;background:linear-gradient(#8ea9c4,#fff 20%,#b8d2e8 60%,#fff);box-shadow:inset 0 0 0 1px #5e83a6,0 3px 8px #0004}
+.reel{--c:clamp(62px,10.6vh,96px);height:calc(var(--c)*2.3);overflow:hidden;border-radius:14px;background:linear-gradient(#a7d8f5,#fff 30%,#fff 70%,#a7d8f5);position:relative;box-shadow:inset 0 0 0 1px #5ba2d0}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a4c94a6,transparent 27%,transparent 73%,#0a4c94a6)}
+.strip{will-change:transform}.strip div{height:var(--c);display:grid;place-items:center;font-size:14px}.strip img{height:calc(var(--c)*.94);display:block}
+.reels::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:clamp(66px,11vh,100px);transform:translateY(-50%);border-radius:16px;box-shadow:0 0 0 3px var(--yellow),0 0 16px var(--orange),inset 0 0 10px #ffd83a99;pointer-events:none}
+.pe{display:flex;align-items:center;gap:14px;margin-top:14px}.pe .btn{flex:1;font-size:21px;min-height:60px}
+.fichas{display:flex;gap:2px}.fichas img{width:32px}.fichas .gasta{opacity:.28;filter:grayscale(1)}
+#jack{position:fixed;inset:0;z-index:31;display:flex;flex-direction:column;align-items:center;gap:14px;padding:9vh 16px 5vh;max-width:500px;margin:auto}
+#jack h2{font-size:clamp(44px,14vw,66px);animation:zoom .7s cubic-bezier(.2,1.8,.4,1) backwards}
+@keyframes zoom{from{transform:scale(0) rotate(-12deg)}}
+#jack .spot{pointer-events:none}
+.premio{width:min(50vw,25vh,210px);aspect-ratio:1;background-size:100% 100%;display:grid;place-items:center;animation:bob 2s ease-in-out infinite;border-radius:50%;flex:none}.premio img{width:66%}
+
+/* convite */
+.card{position:relative;width:100%;max-width:370px;margin:auto 0;border-radius:38px;padding:clamp(26px,5.6vh,50px) 22px clamp(20px,3.6vh,32px);text-align:center;background:linear-gradient(150deg,#fffffff5,#ffe3f1f0 34%,#fff4cdf0 66%,#d2f2fff5);box-shadow:0 0 0 2px #fff,0 0 0 8px #ffffff55,0 26px 60px #03245c99,inset 0 0 26px #fff;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0deg)*3),transparent 32%,#ffffffd0 44%,#ffb7dd66 50%,#a9f2ff77 56%,transparent 66%);background-size:200% 100%;background-position:calc(50% + var(--sh,0%)) 0;pointer-events:none}
+.card>*{position:relative}.card .fl{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 10px #7a0f4a55)}
+.card h2{font-size:clamp(34px,11.4vw,48px);color:#e4207c;text-shadow:0 1px 0 #fff,0 3px 0 #ffb0d4}
+.card .d{font:400 clamp(56px,19.5vw,80px)/1 "Zen Dots",sans-serif;letter-spacing:-.07em;color:#0b63d8;margin:clamp(8px,1.8vh,18px) 0 6px;text-shadow:0 2px 0 #fff,0 4px 0 #8fd0ff}
+.card p{margin:0 auto;font-size:18px;max-width:290px;text-wrap:balance}.card .info{display:grid;gap:3px;margin:0 0 clamp(8px,1.8vh,16px);font-size:19px;font-weight:700}
+.info small{font-size:15px;font-weight:400;line-height:1.3;text-wrap:balance}.resumo small{display:block;font-size:14px;font-weight:400;line-height:1.25}
+.card a{margin-inline:7px;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0756b8;margin-top:6px}
+
+/* o dia inteiro */
+.dia{width:100%;border-radius:26px;padding:16px 20px 18px;background:linear-gradient(#fffffff2,#e4f5fff2);box-shadow:0 0 0 2px #fff,0 14px 34px #03245c66;text-align:center;flex:none}
+.dia h2{font-size:clamp(23px,7vw,29px);color:#0b5fd0}
+.dia p{margin:6px auto 0;font-size:17px;text-wrap:balance}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:58px;background:none;margin:4px 0 0;cursor:grab;touch-action:pan-y;display:block}
+input::-webkit-slider-runnable-track{height:20px;border-radius:20px;background:linear-gradient(#fffb,#fff0 55%),linear-gradient(90deg,#53c4ff,#ffd83a 40%,#ff7d3a 65%,#ff4f9c 80%,#2a49c4);box-shadow:inset 0 2px 5px #0345,0 0 0 2px #fff,0 0 0 3px #6bb4e4}
+input::-moz-range-track{height:20px;border-radius:20px;background:linear-gradient(90deg,#53c4ff,#ffd83a 40%,#ff7d3a 65%,#ff4f9c 80%,#2a49c4)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:54px;height:54px;margin-top:-17px;border-radius:50%;background:radial-gradient(circle at 36% 26%,#fff,#fff3 26%,transparent 34%),radial-gradient(circle,#ffe75a 30%,#ffac1c);box-shadow:0 0 0 3px #fff,0 0 24px 6px #ffc83acc}
+input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radius:50%;background:radial-gradient(circle,#ffe75a 30%,#ffac1c)}
+.horas{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--soft)}
+.valor{display:grid;justify-items:center;gap:6px;margin-top:12px;text-align:center;line-height:1.3;text-wrap:balance;animation:in .5s}.valor b{font:400 clamp(34px,11vw,44px)/1 "Zen Dots",sans-serif;letter-spacing:-.06em;color:#e4207c;white-space:nowrap}
+
+/* área de trabalho */
+.icones{align-self:flex-start;display:grid;grid-template-columns:repeat(3,100px);gap:8px;flex:none}
+.ic{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 3px;border-radius:12px;color:#fff;font-size:14px;line-height:1.15;text-shadow:0 1px 3px #02183f,0 0 6px #02183f;overflow-wrap:anywhere}.ic svg{width:54px;height:54px;filter:drop-shadow(0 4px 6px #02183f77)}
+.ic.alvo{background:#ffffff3d;box-shadow:inset 0 0 0 1.5px #fffc;animation:bob 1.3s ease-in-out infinite}
+.task{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding-right:16px;color:#fff;font-weight:700;background:linear-gradient(#7cc6ff,#1f7ae8 12%,#0f5fd0 60%,#0a48ac);box-shadow:0 0 0 100vmax #0000,0 -1px 0 #fff9;border-radius:14px 14px 0 0}
+.task b{height:100%;display:flex;align-items:center;padding:0 24px 0 18px;border-radius:14px 22px 22px 0;background:radial-gradient(80% 70% at 50% 110%,#ffe04d,transparent),linear-gradient(#ff8abf,#f0287f 45%,#d8166b)}
+#erros{touch-action:none;position:absolute;inset:0;z-index:12;background:#04245c55}
+#erros .win{background:linear-gradient(115deg,#fff,#a9dcff 30%,#f1faff 44%,#83c6fb 62%,#cdeeff);position:absolute;width:min(88%,340px);left:calc(50% - min(44%,170px) + var(--o)*1px);top:calc(24% + var(--o)*3.4px)}
+#erros .win{cursor:grab;touch-action:none}#erros .win.pega{cursor:grabbing;box-shadow:0 0 0 1px #0d59a688,0 26px 54px #03245cb3}
+.x{width:44px;height:38px;display:grid;place-items:center;margin-right:-4px}
+.cutuca{position:absolute;z-index:5;left:50%;translate:-50% 0;width:max-content;max-width:88%}
+.err{display:flex;gap:14px;align-items:center;font-size:18px;min-height:78px}.err svg{width:48px;flex:none}.err+div{text-align:right;padding-top:8px}.err+div .btn{min-height:44px;font-size:16px;padding:8px 26px;box-shadow:0 0 0 2px #fff,0 0 0 3px #3f86bb}
+
+.resumo{width:100%;margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;padding:13px 20px;border-radius:22px;background:#fffffff0;box-shadow:0 0 0 2px #fff,0 10px 28px #03245c55;flex:none}.resumo dt{color:var(--soft)}.resumo dd{margin:0;font-weight:700}
+.hint{color:#fff;font-size:15px;font-weight:700;text-shadow:0 1px 4px #03235c,0 0 10px #03235caa;margin:0;text-align:center;flex:none}
+@media(max-height:640px){.fala{padding:10px 16px}.dia{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="stage"><main id="scroll">
+
+<section data-nome="ceu">
+  <div class="player" id="player">
+    <div class="cd"></div>
+    <div class="faixa"><b data-c="musicaNome"></b><span><span class="eq"><i></i><i></i><i></i></span><span data-c="musicaArtista"></span></span></div>
+    <button class="play" id="play" aria-label="Tocar ou pausar a música"><svg class="p1" viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5z"/></svg><svg class="p2" viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg></button>
+  </div>
+  <div style="flex:.25"></div>
+  <div class="fala" id="f0"><span>Oi! Eu tenho uma mensagem pra você.</span></div>
+  <button class="spot" data-buddy aria-label="Chamar a atenção da aniversariante"></button>
+  <button class="btn pink go" data-go="1"><span>Abrir mensagem</span></button>
+</section>
+
+<section data-nome="conversa" hidden>
+  <button class="spot" data-buddy aria-label="Chamar a atenção da aniversariante"></button>
+  <div class="win"><div class="bar"><span>Conversa</span><i></i><i></i><i></i></div>
+    <div class="pane"><div id="log" aria-live="polite"></div></div><div class="resp" id="resp"></div></div>
+</section>
+
+<section data-nome="bolhas" hidden>
+  <div class="fala" id="f2"><span>Estoure as bolhas pra pegar as pistas</span></div>
+  <button class="spot" data-buddy aria-label="Chamar a atenção da aniversariante"></button>
+  <div class="bolhas" id="bolhas"></div>
+  <button class="btn orange go" data-go="3" id="b2" style="visibility:hidden"><span>Quero jogar</span></button>
+</section>
+
+<section data-nome="jogo" hidden>
+  <div class="fala" id="f3"><span>Tire 3 hibiscos e o convite é seu!</span></div>
+  <button class="spot" data-buddy aria-label="Chamar a atenção da aniversariante"></button>
+  <div class="slot" id="slot"><h2>Marinada</h2>
+    <div class="led"><span>dia <b>??</b></span><span>hora <b>??</b></span><span>local <b>??</b></span></div>
+    <div class="reels" id="reels"></div>
+    <div class="pe"><div class="fichas" id="fichas" aria-label="Fichas"></div><button class="btn orange" id="girar"><span>Girar</span></button></div>
+  </div>
+</section>
+
+<section data-nome="convite" hidden>
+  <div class="card" id="card">
+    <h2>Pool party</h2>
+    <div class="d" data-c="data"></div>
+    <div class="info"><span data-c="quando"></span><span data-c="local"></span><small data-c="endereco"></small></div>
+    <p>Venha comemorar comigo o meu aniversário!</p>
+    <a id="mapa" hidden>Ver no mapa</a> <a id="agenda">Salvar na agenda</a>
+  </div>
+  <button class="btn pink go" data-go="5"><span>Tem mais uma coisa</span></button>
+</section>
+
+<section data-nome="dia" hidden>
+  <div class="dia"><h2>A festa vai durar o dia inteiro</h2>
+    <p id="diaTxt">Arraste o sol e veja o dia passar.</p>
+    <input type="range" id="sol" min="0" max="100" value="0" aria-label="Passar o dia, da manhã até a noite">
+    <div class="horas"><span>manhã</span><span>tarde</span><span>noite</span></div>
+    <div class="valor" id="valor" hidden><b data-c="valor"></b><span>Por isso, pedimos essa contribuição pra pagar comida + bebida.</span></div>
+  </div>
+  <button class="spot" data-buddy="oculos" aria-label="Chamar a atenção da aniversariante"></button>
+  <button class="btn orange go" data-go="6" id="b5" style="visibility:hidden"><span>Fechar convite</span></button>
+</section>
+
+<section data-nome="regras" hidden style="padding-bottom:62px">
+  <div class="icones" id="icones"></div>
+  <div style="flex:.3"></div>
+  <div class="fala" id="f6"><span>Ei, antes de ir: abre esse documento pra mim?</span></div>
+  <button class="spot" data-buddy aria-label="Chamar a atenção da aniversariante"></button>
+  <button class="btn pink go" data-go="7" id="b6" hidden><span>Combinado</span></button>
+  <div class="task" aria-hidden="true"><b>iniciar</b><span id="hora"></span></div>
+  <div id="erros" hidden></div>
+</section>
+
+<section data-nome="grupo" hidden>
+  <div style="flex:.15"></div>
+  <div class="fala" id="f7"><span>Agora que você já sabe de tudo, pode entrar no grupo!</span></div>
+  <button class="spot" data-buddy="oculos" aria-label="Chamar a atenção da aniversariante"></button>
+  <dl class="resumo"><dt>Quando</dt><dd><span data-c="data"></span>, <span data-c="quando"></span></dd><dt>Onde</dt><dd><span data-c="local"></span><small data-c="endereco"></small></dd><dt>Leve</dt><dd><span data-c="valor"></span> pra comida + bebida</dd></dl>
+  <a class="btn green" id="zap" target="_blank" rel="noopener"><span>Entrar no grupo do WhatsApp</span></a>
+  <button class="link" id="denovo">Ver tudo de novo</button>
+</section>
+</main>
+<button id="mini" class="off" aria-label="Tocar ou pausar a música"><div class="cd"></div></button>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="jack" hidden>
+  <h2 class="gel-t">Você ganhou</h2>
+  <div class="fala" style="animation-delay:.5s"><b>um convite!</b></div>
+  <div class="spot"></div>
+  <button class="premio" id="premio" aria-label="Abrir o convite"></button>
+  <button class="btn pink" id="abrir"><span>Toque para abrir</span></button>
+</div>
+
+<script>
+/* ============================================================
+   EDITE AQUI: tudo o que muda no convite está neste bloco
+   ============================================================ */
+const CONVITE = {
+  data: '30/01',
+  quando: 'sábado, às 9 horas',
+  hora: '9h',                       // aparece no visor do jogo
+  local: 'Aconchego do Major',
+  endereco: 'R. Érico Veríssimo, Penedo, São Lourenço da Mata',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Aconchego do Major, R. Érico Veríssimo, Penedo, São Lourenço da Mata'),
+  agendaInicio: '20270130T090000',  // ano mês dia T hora
+  agendaFim: '20270130T220000',
+  valor: 'R$ 15',
+  grupo: 'https://chat.whatsapp.com/BJbeveFAZxj493gGkPxoHJ',                        // link do grupo do WhatsApp
+  musica: 'musica.mp3',             // arquivo na mesma pasta desta página
+  musicaNome: 'Que delícia o verão',
+  musicaArtista: 'Marina Sena feat. Pabllo Vittar',
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="mundo.js"></script>
+<script src="convite.js"></script>
+</body>
+</html>
