@@ -7,6 +7,8 @@ const seguro = u => /^https?:\/\//i.test(u) ? u : '';
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
 const icone = k => { if (!Mundo.icons[k]) return el('span', '', { hibisco: 'flor', coracao: 'amor' }[k] || k); const i = new Image(); i.src = Mundo.icons[k]; i.alt = ''; return i; };
 $$('[data-c]').forEach(e => e.textContent = CONVITE[e.dataset.c]);
+// o endereço vai em duas linhas: a rua e, embaixo, bairro e cidade
+{ const [rua, ...resto] = CONVITE.endereco.split(', '); $$('[data-rua]').forEach(e => e.textContent = rua.replace(/^R\. /, 'Rua ')); $$('[data-bairro]').forEach(e => e.textContent = resto.join(' · ')); }
 document.documentElement.style.setProperty('--bolha', `url(${Mundo.icons.bolha || ''})`);
 
 /* ---------- som ---------- */
@@ -70,8 +72,8 @@ const escolhe = (...ops) => new Promise(r => { resp.replaceChildren(...ops.map((
 async function conversa() {
   log.replaceChildren(); await ela('O verão chegou! E isso significa que logo o sol estará entrando em aquário.'); await ela('Ou seja: meu aniversário tá chegando!');
   await ela(await escolhe('Já? Que dia?', 'Eu sabia!') ? 'Claro que sabia, é quase feriado.' : 'Calma, já já você descobre.');
-  await ela('Quero comemorar com todas as pessoas que me fazem feliz.');
-  await escolhe('E eu tô nessa lista?', 'Que fofa!'); await ela('Você é uma delas! Bora gerar comigo?');
+  await ela('Eu quero comemorar esta data com as pessoas que me fazem feliz.');
+  await escolhe('E eu tô nessa lista?', 'Que fofa!'); await ela('É claro que você é uma delas! Bora barbarizar comigo?');
   const b = el('button', 'btn pink go'); b.append(el('span', '', 'Bora!')); b.onclick = () => ir(2); resp.replaceChildren(b);
 }
 
@@ -84,9 +86,9 @@ let pop = 0;
 /* ---------- 3: caça-níquel ---------- */
 const SIM = ['hibisco', 'drink', 'golfinho', 'coco', 'coracao', 'hibiscoLaranja'];
 const RES = [['hibisco', 'hibisco', 'golfinho'], ['drink', 'hibisco', 'hibisco'], ['hibisco', 'hibisco', 'hibisco']]; // a 3ª rodada sempre ganha
-// cada rodada sem prêmio libera uma informação; o local só sai quando ganhar
-const PISTA = [CONVITE.data, CONVITE.hora], MSG = [`Quase! Mas os hibiscos já liberaram o dia: ${CONVITE.data}`, `Por um drink! Liberei a hora: ${CONVITE.hora}. Falta o local!`];
-const visor = f => $$('.led b').forEach((e, i) => e.textContent = i < rodada ? PISTA[i] || 'liberado' : f());
+// o visor só abre quando ganhar; antes disso é pura sorte
+const MSG = ['Quase! Tenta de novo, a sorte tá rondando.', 'Não foi dessa vez... Última ficha. Boa sorte!'];
+const visor = f => $$('.led b').forEach((e, i) => e.textContent = ganhou ? [CONVITE.data, CONVITE.hora, 'liberado'][i] : f());
 let rodada = 0, girando = false, ganhou = false;
 const reels = [0, 1, 2].map(i => { const r = el('div', 'reel'), s = el('div', 'strip'); r.append(s); $('#reels').append(r); return { s, atual: [SIM[(i + 1) % 5], SIM[(i * 2) % 5], SIM[(i + 3) % 5]] }; });
 const monta = (r, lista) => r.s.replaceChildren(...lista.map(k => { const d = el('div'); d.append(icone(k)); return d; }));
@@ -98,12 +100,20 @@ $('#girar').onclick = async () => {
   if (ganhou) return ir(4); if (girando) return; girando = true; const b = $('#girar'); b.disabled = true; som('pop'); Mundo.pulo = .8; navigator.vibrate?.(30);
   $('#fichas').children[2 - rodada]?.classList.add('gasta'); const res = RES[Math.min(rodada, 2)], final = rodada >= 2;
   const led = setInterval(() => { visor(() => String(Math.random() * 90 + 10 | 0)); som('tique'); }, 85);
-  await Promise.all(reels.map((r, i) => new Promise(ok => { const n = 16 + i * 9 + (final && i === 2 ? 14 : 0), alt = SIM.filter(k => k !== res[i]), al = () => SIM[Math.random() * SIM.length | 0];
+  await Promise.all(reels.map((r, i) => new Promise(ok => { // arranca, corre em velocidade constante, freia e dá um tranco; com par na tela, o 3º rolo demora mais
+    const suspense = i === 2 && res[0] === res[1], sobe = 200, freia = suspense ? 1800 : 450, D = 1500 + i * 700 + (suspense ? 1400 : 0), n = Math.round(.02 * (D - (sobe + freia) / 2)), alt = SIM.filter(k => k !== res[i]), al = () => SIM[Math.random() * SIM.length | 0];
     const lista = [alt[Math.random() * alt.length | 0], res[i], alt[Math.random() * alt.length | 0], ...Array.from({ length: n - 3 }, al), ...r.atual]; monta(r, lista); r.atual = lista.slice(0, 3);
-    const c = celula(), de = -(lista.length - 3) * c + repouso(c), ate = repouso(c), D = (1300 + i * 750 + (final && i === 2 ? 1500 : 0)) * (calmo ? .3 : 1), t0 = performance.now();
-    (function f(a) { const k = Math.min(1, Math.max(0, (a - t0) / D)), e = 1 - (1 - k) ** 3, vol = k > .86 ? Math.sin((k - .86) / .14 * Math.PI) * c * .1 : 0; r.s.style.transform = `translateY(${de + (ate - de) * e + vol}px)`; if (k < 1) requestAnimationFrame(f); else { monta(r, r.atual); assenta(); som('para'); navigator.vibrate?.(25); ok(); } })(t0); })));
-  clearInterval(led); rodada++; visor(() => '??');
-  if (final) { ganhou = true; await espera(350); premio(); }
+    const c = celula(), de = -(lista.length - 3) * c + repouso(c), ate = repouso(c), v = (ate - de) / (D - (sobe + freia) / 2), ritmo = calmo ? .3 : 1, t0 = performance.now(); let parou = false;
+    (function f(a) { const t = Math.max(0, a - t0) / ritmo - 170; let y, correndo = false;
+      if (t < 0) y = de - Math.sin((t + 170) / 170 * Math.PI) * c * .2;
+      else if (t < sobe) y = de + v * t * t / (2 * sobe);
+      else if (t < D - freia) { y = de + v * (t - sobe / 2); correndo = true; }
+      else if (t < D) y = ate - v * (D - t) ** 2 / (2 * freia);
+      else { y = ate + Math.sin(Math.min(1, (t - D) / 260) * Math.PI) * c * .16; if (!parou) { parou = true; som('para'); navigator.vibrate?.(25); } }
+      r.s.style.transform = `translateY(${y}px)`; r.s.style.filter = correndo ? 'blur(2px)' : '';
+      if (t < D + 260) requestAnimationFrame(f); else { r.s.style.filter = ''; monta(r, r.atual); r.s.style.transform = 'translateY(calc(var(--c) * -.35))'; ok(); } })(t0); })));
+  clearInterval(led); rodada++; ganhou = final; visor(() => '??');
+  if (final) { await espera(350); premio(); }
   else { delete $('#f3 span').dataset.v; fala('#f3', MSG[rodada - 1], 'quase'); }
   girando = false; b.disabled = false;
 };

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Convite pool party</title>
 <meta name="claude:search" content="Convite de aniversário interativo para celular, em estilo Frutiger Aero de verão. Um personagem inspirado nos ícones de mensageiro conversa com o convidado, que estoura bolhas, joga um caça-níquel de hibiscos e drinks, ganha o convite da pool party, lê as regras em janelas de erro e entra no grupo. Céu azul, piscina, golfinhos e flores em 3D.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&family=Zen+Dots&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&family=Zen+Dots&family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#07306b;--soft:#2c5a94;--pink:#ff3f97;--orange:#ff8a1f;--yellow:#ffd83a;--blue:#1684f5}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -19,7 +19,7 @@ button,a,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgro
 #scroll{position:absolute;inset:0;overflow:hidden auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:none}
 #scroll::-webkit-scrollbar{display:none}
 section{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,18px);width:100%;max-width:460px;margin:auto;padding:clamp(12px,2.6vh,26px) 18px clamp(16px,3.4vh,34px);position:relative}
-section:nth-of-type(2){padding-top:44px}section:nth-of-type(3),section:nth-of-type(4),section:nth-of-type(6){padding-top:68px}
+section:nth-of-type(2){padding-top:44px}section:nth-of-type(3),section:nth-of-type(4),section:nth-of-type(6){padding-top:68px}section:nth-of-type(7){padding-top:66px}
 .spot{flex:1 1 0;width:100%;min-height:70px;display:block}
 .shake{animation:shake .5s linear}
 @keyframes shake{0%,100%{transform:none}10%,50%,90%{transform:translate(-9px,4px)}30%,70%{transform:translate(9px,-5px)}20%,60%{transform:translate(6px,6px)}40%,80%{transform:translate(-6px,-4px)}}
@@ -78,8 +78,8 @@ h1,h2{font-family:"Zen Dots","Istok Web",sans-serif;font-weight:400;margin:0;lin
 .bolha span{display:none;font:400 clamp(17px,5vw,23px)/1.1 "Zen Dots",sans-serif;color:#fff;text-shadow:0 2px 0 #c21668,0 3px 12px #04286a;animation:in .35s}.bolha.pop span{display:block}
 
 /* caça-níquel */
-.slot{width:100%;max-width:380px;border-radius:46px 46px 34px 34px;padding:14px 16px 18px;background:radial-gradient(70% 34% at 50% 102%,#ffe04d,transparent),linear-gradient(#ff9ccc,#ff3f97 26%,#e81f7d 52%,#ff7a2a);box-shadow:0 0 0 3px #fff,0 0 0 6px #ff9b3d,0 22px 44px #03245c8c,inset 0 3px 12px #fff,inset 0 -10px 24px #ffffff55;position:relative;flex:none;transition:.5s}
-.slot::before{content:"";position:absolute;inset:5px 18px auto;height:46px;border-radius:40px 40px 60% 60%/40px 40px 26px 26px;background:linear-gradient(#fffc,#fff1)}
+.slot{width:100%;max-width:380px;border-radius:46px 46px 34px 34px;padding:24px 16px 18px;background:radial-gradient(70% 34% at 50% 102%,#ffe04d,transparent),linear-gradient(#ff9ccc,#ff3f97 26%,#e81f7d 52%,#ff7a2a);box-shadow:0 0 0 3px #fff,0 0 0 6px #ff9b3d,0 22px 44px #03245c8c,inset 0 3px 12px #fff,inset 0 -10px 24px #ffffff55;position:relative;flex:none;transition:.5s}
+.slot::before{content:"";position:absolute;inset:5px 18px auto;height:14px;border-radius:40px 40px 60% 60%/40px 40px 26px 26px;background:linear-gradient(#fffc,#fff1)}
 .slot h2{font-size:clamp(23px,7vw,30px);color:#fff;text-shadow:0 2px 0 #b10f59,0 4px 10px #8b0b4688;position:relative;padding:4px 0 10px}
 .led{background:#06245a;color:#8ef6ff;border-radius:12px;padding:7px 10px;display:flex;justify-content:space-around;font-weight:700;font-size:15px;box-shadow:inset 0 2px 8px #000a,0 0 0 2px #ffffffb0;font-variant-numeric:tabular-nums;margin-bottom:12px}
 .led b{color:var(--yellow);display:inline-block;min-width:2.3em}
@@ -100,11 +100,18 @@ h1,h2{font-family:"Zen Dots","Istok Web",sans-serif;font-weight:400;margin:0;lin
 .card{position:relative;width:100%;max-width:370px;margin:auto 0;border-radius:38px;padding:clamp(26px,5.6vh,50px) 22px clamp(20px,3.6vh,32px);text-align:center;background:linear-gradient(150deg,#fffffff5,#ffe3f1f0 34%,#fff4cdf0 66%,#d2f2fff5);box-shadow:0 0 0 2px #fff,0 0 0 8px #ffffff55,0 26px 60px #03245c99,inset 0 0 26px #fff;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0deg)*3),transparent 32%,#ffffffd0 44%,#ffb7dd66 50%,#a9f2ff77 56%,transparent 66%);background-size:200% 100%;background-position:calc(50% + var(--sh,0%)) 0;pointer-events:none}
 .card>*{position:relative}.card .fl{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 10px #7a0f4a55)}
-.card h2{font-size:clamp(34px,11.4vw,48px);color:#e4207c;text-shadow:0 1px 0 #fff,0 3px 0 #ffb0d4}
-.card .d{font:400 clamp(56px,19.5vw,80px)/1 "Zen Dots",sans-serif;letter-spacing:-.07em;color:#0b63d8;margin:clamp(8px,1.8vh,18px) 0 6px;text-shadow:0 2px 0 #fff,0 4px 0 #8fd0ff}
-.card p{margin:0 auto;font-size:18px;max-width:290px;text-wrap:balance}.card .info{display:grid;gap:3px;margin:0 0 clamp(8px,1.8vh,16px);font-size:19px;font-weight:700}
-.info small{font-size:15px;font-weight:400;line-height:1.3;text-wrap:balance}.resumo small{display:block;font-size:14px;font-weight:400;line-height:1.25}
-.card a{margin-inline:7px;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0756b8;margin-top:6px}
+.card h2{font:700 clamp(38px,12.4vw,52px)/1 "Fredoka","Istok Web",sans-serif;letter-spacing:0;color:#e4207c;text-shadow:0 2px 0 #fff,0 4px 0 #ffb0d4}
+.card .d{font:700 clamp(70px,23vw,96px)/1 "Fredoka","Istok Web",sans-serif;color:#0b63d8;margin:clamp(2px,.8vh,8px) 0 8px;text-shadow:0 3px 0 #fff,0 6px 0 #9fd8ff;font-variant-numeric:tabular-nums}
+.card p,.card .info,.card a{font-family:"Nunito","Istok Web",sans-serif}
+.card .info{display:grid;justify-items:center;gap:4px;margin:0 0 clamp(10px,2vh,18px);line-height:1.25;text-wrap:balance}
+.info .quando{font-weight:800;font-size:17px;color:#fff;background:linear-gradient(#3aa8ff,#0b63d8);border-radius:99px;padding:7px 18px;box-shadow:inset 0 1px 0 #ffffffa0,0 4px 10px #0b63d840;margin-bottom:10px}
+.info .lugar{font:700 23px/1.2 "Fredoka","Istok Web",sans-serif;color:var(--ink)}
+.info .rua{font:500 18px/1.3 "Fredoka","Istok Web",sans-serif;color:var(--soft);margin-top:4px}
+.info small{font-size:12px;font-weight:800;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);max-width:290px}
+.resumo small{display:block;font-size:14px;font-weight:400;line-height:1.25}
+.card p{margin:0 auto;font-size:17px;font-weight:600;line-height:1.35;max-width:280px;text-wrap:balance}
+.card .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:clamp(10px,2vh,18px)}
+.card a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:99px;background:#fff;box-shadow:0 0 0 2px #9fd8ff,0 4px 10px #04286a26;font-weight:800;font-size:14px;color:#0756b8;text-decoration:none}
 
 /* o dia inteiro */
 .dia{width:100%;border-radius:26px;padding:16px 20px 18px;background:linear-gradient(#fffffff2,#e4f5fff2);box-shadow:0 0 0 2px #fff,0 14px 34px #03245c66;text-align:center;flex:none}
@@ -131,9 +138,18 @@ input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radi
 .cutuca{position:absolute;z-index:5;left:50%;translate:-50% 0;width:max-content;max-width:88%}
 .err{display:flex;gap:14px;align-items:center;font-size:18px;min-height:78px}.err svg{width:48px;flex:none}.err+div{text-align:right;padding-top:8px}.err+div .btn{min-height:44px;font-size:16px;padding:8px 26px;box-shadow:0 0 0 2px #fff,0 0 0 3px #3f86bb}
 
-.resumo{width:100%;margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 9px;padding:13px 14px;border-radius:22px;background:#fffffff0;box-shadow:0 0 0 2px #fff,0 10px 28px #03245c55;flex:none}.resumo dt{color:var(--soft);font-size:14px;line-height:1.6}.resumo dd{margin:0;font-weight:700}
-.pix{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px}#copiar{min-height:32px;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(#f93590,#d3105f);box-shadow:inset 0 1px 0 #fff9,0 2px 6px #03245c44}
-.pix [data-c]{user-select:text;-webkit-user-select:text}
+.resumo{width:100%;max-width:370px;margin:0;padding:4px 16px;border-radius:30px;background:linear-gradient(150deg,#fffffff7,#ffe3f1f5 40%,#fff4cdf5 70%,#d2f2fff7);box-shadow:0 0 0 2px #fff,0 0 0 7px #ffffff55,0 18px 40px #03245c80,inset 0 0 22px #fff;flex:none;font-family:"Nunito","Istok Web",sans-serif}
+.resumo>div{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:11px;padding:clamp(7px,1.4vh,13px) 0}.resumo>div+div{border-top:2px dashed #7cc8ff99}
+.resumo dt{justify-self:start;width:100%;text-align:center;font-weight:800;font-size:12.5px;color:#fff;background:linear-gradient(#3aa8ff,#0b63d8);border-radius:99px;padding:5px 0;box-shadow:inset 0 1px 0 #ffffffa0}
+.resumo>div:last-child dt{background:linear-gradient(#ff6fb0,#e4207c)}
+.resumo dd{margin:0;display:grid;line-height:1.25;font-weight:600;font-size:14px;color:var(--soft)}
+.resumo dd b{font:700 20px/1.2 "Fredoka","Istok Web",sans-serif;color:var(--ink)}
+.resumo dd .big{font-size:30px;line-height:1.05;color:#0b63d8}.resumo dd .preco{font-size:28px;line-height:1.05;color:#e4207c}
+.resumo dd small{font-size:10.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-top:2px}
+.pix{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:3px;font-weight:800;color:var(--ink)}.pix [data-c]{user-select:text;-webkit-user-select:text}
+#copiar{min-height:32px;padding:3px 11px;border-radius:99px;font:700 13px "Nunito","Istok Web",sans-serif;color:#fff;background:linear-gradient(#f93590,#d3105f);box-shadow:inset 0 1px 0 #fff9,0 2px 6px #03245c44}
+#f7{font:500 clamp(17px,2.4vh,20px)/1.3 "Fredoka","Istok Web",sans-serif}
+#zap,#denovo{font-family:"Fredoka","Istok Web",sans-serif;font-weight:500}#zap{font-size:18px;padding-inline:14px;width:100%;max-width:370px}
 .hint{color:#fff;font-size:15px;font-weight:700;text-shadow:0 1px 4px #03235c,0 0 10px #03235caa;margin:0;text-align:center;flex:none}
 @media(max-height:640px){.fala{padding:10px 16px}.dia{padding:10px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
@@ -171,7 +187,7 @@ input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radi
 <section data-nome="jogo" hidden>
   <div class="fala" id="f3"><span>Tire 3 hibiscos e o convite é seu!</span></div>
   <button class="spot" data-buddy aria-label="Chamar a atenção da aniversariante"></button>
-  <div class="slot" id="slot"><h2>Marinada</h2>
+  <div class="slot" id="slot">
     <div class="led"><span>dia <b>??</b></span><span>hora <b>??</b></span><span>local <b>??</b></span></div>
     <div class="reels" id="reels"></div>
     <div class="pe"><div class="fichas" id="fichas" aria-label="Fichas"></div><button class="btn orange" id="girar"><span>Girar</span></button></div>
@@ -182,9 +198,9 @@ input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radi
   <div class="card" id="card">
     <h2>Pool party</h2>
     <div class="d" data-c="data"></div>
-    <div class="info"><span data-c="quando"></span><span data-c="local"></span><small data-c="endereco"></small></div>
+    <div class="info"><span class="quando" data-c="quando"></span><span class="lugar" data-c="local"></span><span class="rua" data-rua></span><small data-bairro></small></div>
     <p>Venha comemorar comigo o meu aniversário!</p>
-    <a id="mapa" hidden>Ver no mapa</a> <a id="agenda">Salvar na agenda</a>
+    <div class="links"><a id="mapa" hidden>Ver no mapa</a><a id="agenda">Salvar na agenda</a></div>
   </div>
   <button class="btn pink go" data-go="5"><span>Tem mais uma coisa</span></button>
 </section>
@@ -214,7 +230,11 @@ input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radi
   <div style="flex:.15"></div>
   <div class="fala" id="f7"><span>Agora que você já sabe de tudo, pode entrar no grupo!</span></div>
   <button class="spot" data-buddy="oculos" aria-label="Chamar a atenção da aniversariante"></button>
-  <dl class="resumo"><dt>Quando</dt><dd><span data-c="data"></span>, <span data-c="quando"></span></dd><dt>Onde</dt><dd><span data-c="local"></span><small data-c="endereco"></small></dd><dt>Contribuição</dt><dd><span data-c="valor"></span> pra comida + bebida<div class="pix"><span>Pix: <span data-c="pix"></span></span><button id="copiar">Copiar</button></div></dd></dl>
+  <dl class="resumo">
+    <div><dt>Quando</dt><dd><b class="big" data-c="data"></b><span data-c="quando"></span></dd></div>
+    <div><dt>Onde</dt><dd><b data-c="local"></b><span data-rua></span><small data-bairro></small></dd></div>
+    <div><dt>Contribuição</dt><dd><b class="preco" data-c="valor"></b><span>pra comida + bebida</span><div class="pix"><span>Pix: <span data-c="pix"></span></span><button id="copiar">Copiar</button></div></dd></div>
+  </dl>
   <a class="btn green" id="zap" target="_blank" rel="noopener"><span>Entrar no grupo do WhatsApp</span></a>
   <button class="link" id="denovo">Ver tudo de novo</button>
 </section>
