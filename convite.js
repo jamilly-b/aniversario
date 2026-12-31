@@ -147,6 +147,7 @@ const hora = () => $('#hora').textContent = new Date().toLocaleTimeString('pt-BR
 if (seguro(CONVITE.grupo)) $('#zap').href = CONVITE.grupo;
 else $('#zap').onclick = () => fala('#f7', 'O link do grupo ainda vai entrar aqui!');
 if (!seguro(CONVITE.grupo)) { $('#zap').setAttribute('role', 'button'); $('#zap').tabIndex = 0; $('#zap').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#zap').click(); } }; }
+$('#copiar').onclick = async () => { const b = $('#copiar'); try { await navigator.clipboard.writeText(CONVITE.pix); b.textContent = 'Copiado!'; som('pop'); } catch { getSelection().selectAllChildren($('[data-c="pix"]')); b.textContent = 'Selecionado'; } setTimeout(() => b.textContent = 'Copiar', 2000); };
 $('#denovo').onclick = () => { guarda.set('convite-ate', 0); location.reload(); };
 
 const chegou = [null, conversa, () => fala('#f2', 'Estoure as bolhas pra pegar as pistas'), () => fala('#f3', 'Tire 3 hibiscos e o convite é seu!'), () => { som('msg'); const r = card.getBoundingClientRect(); Mundo.estourar(r.left + r.width / 2, r.top + 40, ['hibisco', 'coracao'], 18, 1.2); }, () => som('msg'), () => fala('#f6', 'Ei, antes de ir: abre esse documento pra mim?'), () => { som('ganhou'); Mundo.pulo = 1.4; }];

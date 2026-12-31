@@ -131,7 +131,9 @@ input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radi
 .cutuca{position:absolute;z-index:5;left:50%;translate:-50% 0;width:max-content;max-width:88%}
 .err{display:flex;gap:14px;align-items:center;font-size:18px;min-height:78px}.err svg{width:48px;flex:none}.err+div{text-align:right;padding-top:8px}.err+div .btn{min-height:44px;font-size:16px;padding:8px 26px;box-shadow:0 0 0 2px #fff,0 0 0 3px #3f86bb}
 
-.resumo{width:100%;margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;padding:13px 20px;border-radius:22px;background:#fffffff0;box-shadow:0 0 0 2px #fff,0 10px 28px #03245c55;flex:none}.resumo dt{color:var(--soft)}.resumo dd{margin:0;font-weight:700}
+.resumo{width:100%;margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;padding:13px 18px;border-radius:22px;background:#fffffff0;box-shadow:0 0 0 2px #fff,0 10px 28px #03245c55;flex:none}.resumo dt{color:var(--soft)}.resumo dd{margin:0;font-weight:700}
+.pix{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px}#copiar{min-height:32px;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(#f93590,#d3105f);box-shadow:inset 0 1px 0 #fff9,0 2px 6px #03245c44}
+.pix [data-c]{user-select:text;-webkit-user-select:text}
 .hint{color:#fff;font-size:15px;font-weight:700;text-shadow:0 1px 4px #03235c,0 0 10px #03235caa;margin:0;text-align:center;flex:none}
 @media(max-height:640px){.fala{padding:10px 16px}.dia{padding:10px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
@@ -212,7 +214,7 @@ input::-moz-range-thumb{width:50px;height:50px;border:3px solid #fff;border-radi
   <div style="flex:.15"></div>
   <div class="fala" id="f7"><span>Agora que você já sabe de tudo, pode entrar no grupo!</span></div>
   <button class="spot" data-buddy="oculos" aria-label="Chamar a atenção da aniversariante"></button>
-  <dl class="resumo"><dt>Quando</dt><dd><span data-c="data"></span>, <span data-c="quando"></span></dd><dt>Onde</dt><dd><span data-c="local"></span><small data-c="endereco"></small></dd><dt>Leve</dt><dd><span data-c="valor"></span> pra comida + bebida</dd></dl>
+  <dl class="resumo"><dt>Quando</dt><dd><span data-c="data"></span>, <span data-c="quando"></span></dd><dt>Onde</dt><dd><span data-c="local"></span><small data-c="endereco"></small></dd><dt>Mande</dt><dd><span data-c="valor"></span> pra comida + bebida<div class="pix"><span>Pix: <span data-c="pix"></span></span><button id="copiar">Copiar</button></div></dd></dl>
   <a class="btn green" id="zap" target="_blank" rel="noopener"><span>Entrar no grupo do WhatsApp</span></a>
   <button class="link" id="denovo">Ver tudo de novo</button>
 </section>
@@ -242,6 +244,7 @@ const CONVITE = {
   agendaInicio: '20270130T090000',  // ano mês dia T hora
   agendaFim: '20270130T220000',
   valor: 'R$ 15',
+  pix: '81986644594',               // chave Pix da contribuição
   grupo: 'https://chat.whatsapp.com/BJbeveFAZxj493gGkPxoHJ',                        // link do grupo do WhatsApp
   musica: 'musica.mp3',             // arquivo na mesma pasta desta página
   musicaNome: 'Que delícia o verão',
